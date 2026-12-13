@@ -144,9 +144,9 @@ D7 比 D1 高，D30 又比 D7 低 —— **「精确第 N 天」不必单调递�
 retail-retention/
 ├── README.md
 ├── 01_build_db.py                xlsx → 清洗 → DuckDB，打印每一步剩余行数
-├── 02_retention_analysis.ipynb   分析主体：8 步，每步与参考实现逐格对拍
+├── 02_retention_analysis.ipynb   分析主体：8 步，每步先打印 SQL 再跑结果
 ├── 03_churn_model.py             RFM 三特征 + 逻辑回归，AUC 0.735，输出高风险名单
-├── queries.py                    各步参考 SQL，用于结果比对
+├── queries.py                    8 步的全部 SQL，按步骤编号存档
 ├── data/                         Online_Retail.xlsx（不入库，自行下载）
 └── out/                          conclusions.md ＋ churn_risk_list.csv
 ```
