@@ -134,20 +134,21 @@ D7 比 D1 高，D30 又比 D7 低 —— **「精确第 N 天」不必单调递�
 
 规则的召回更高，但**准确率只有一半**——被判流失的人里有一半还会回来，触达成本浪费在这一半人身上。
 
-**业务用法：按概率排序，只触达风险最高的 20%（674 人）。** 这批人实际流失率 67.1%，全量 43.0%，提升 1.6 倍；同样的触达预算，盲发命中 43.0%，按模型筛命中 67.1%。名单输出在 `out/流失预警_高风险名单.csv`。
+**业务用法：按概率排序，只触达风险最高的 20%（674 人）。** 这批人实际流失率 67.1%，全量 43.0%，提升 1.6 倍；同样的触达预算，盲发命中 43.0%，按模型筛命中 67.1%。名单输出在 `out/churn_risk_list.csv`。
 
 > 诚实标注：AUC 0.735 只够做「排序」，不够做「硬判定」。要再往上走，需要品类结构、促销响应这类数据，本数据集里没有。
 
 ## 目录结构
 
 ```
-├── 留存训练.ipynb    分析主体：8 步，每步都有结果对拍校验
-├── 01_建库.py        xlsx → 清洗 → DuckDB（含清洗流水账打印）
-├── 04_流失预测.py     RFM 三特征 + 逻辑回归，AUC 0.735，输出高风险名单
-├── answers.py        各步参考实现，用于结果比对
-├── 00_怎么开始.md     环境配置与操作说明
-├── data/             Online_Retail.xlsx（不入库，自行下载）
-└── out/              结论.md（三段业务结论）＋ 流失预警_高风险名单.csv
+retail-retention/
+├── README.md
+├── 01_build_db.py                xlsx → 清洗 → DuckDB，打印每一步剩余行数
+├── 02_retention_analysis.ipynb   分析主体：8 步，每步与参考实现逐格对拍
+├── 03_churn_model.py             RFM 三特征 + 逻辑回归，AUC 0.735，输出高风险名单
+├── queries.py                    各步参考 SQL，用于结果比对
+├── data/                         Online_Retail.xlsx（不入库，自行下载）
+└── out/                          conclusions.md ＋ churn_risk_list.csv
 ```
 
 ## 复现
@@ -159,13 +160,13 @@ pip install pandas duckdb scikit-learn jupyterlab
 # 2. 数据放到 data/Online_Retail.xlsx（下载地址见上）
 
 # 3. 建库（约 2 分钟，解析 54 万行 xlsx）
-python 01_建库.py
+python 01_build_db.py
 
 # 4. 打开 notebook
 jupyter lab
 
 # 5. 或直接跑流失预警（约 10 秒）
-python 04_流失预测.py
+python 03_churn_model.py
 ```
 
 ## 已知边界

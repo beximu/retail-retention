@@ -12,8 +12,8 @@
 
 对照对象：现有「30 天没下单 = 流失」的经验规则。
 
-运行：python 04_流失预测.py
-输出：控制台报告 + out/流失预警_高风险名单.csv
+运行：python 03_churn_model.py
+输出：控制台报告 + out/churn_risk_list.csv
 """
 from pathlib import Path
 import duckdb
@@ -121,5 +121,5 @@ print(f"  同样的触达预算，盲发命中 {基率:.1%}，按模型筛命中
 out = BASE / "out"
 out.mkdir(exist_ok=True)
 高.sort_values("流失概率", ascending=False)[["R", "F", "金额合计", "流失概率"]].to_csv(
-    out / "流失预警_高风险名单.csv", index_label="客户ID", encoding="utf-8-sig")
-print(f"\n  高风险名单已写入 out/流失预警_高风险名单.csv（{len(高):,} 行）")
+    out / "churn_risk_list.csv", index_label="客户ID", encoding="utf-8-sig")
+print(f"\n  高风险名单已写入 out/churn_risk_list.csv（{len(高):,} 行）")

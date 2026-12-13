@@ -20,7 +20,7 @@ UCI Machine Learning Repository
 运行
 ----
     cd 项目三_留存分析
-    python 01_建库.py
+    python 01_build_db.py
 """
 import sys
 from pathlib import Path
@@ -149,4 +149,4 @@ for (t,) in con.execute("SHOW TABLES").fetchall():
     print()
 con.close()
 
-print("下一步：jupyter-lab → 打开 留存训练.ipynb")
+print("下一步：jupyter-lab → 打开 02_retention_analysis.ipynb")
