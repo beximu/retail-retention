@@ -1,0 +1,16 @@
+# 数据与数据库不入库，按 README 复现
+data/
+*.xlsx
+*.duckdb
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
